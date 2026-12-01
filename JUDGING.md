@@ -84,3 +84,25 @@ found no material weakness remaining, so judging stops at three rounds.
 
 **126 characters** (gate: 1–140), single line, written by `main.ts` to
 `/output/entry.txt`.
+
+## Final QA (finisher pass)
+
+Run: `MAKEFUN_OUTPUT_DIR=/tmp/mf-qa-pitch node main.ts` from the repo root
+(fresh temp output dir). The program exited cleanly and wrote `entry.txt`.
+
+Verified output, byte for byte identical to the `LINE` constant in `main.ts`:
+
+> Echo Atlas: map a lightless cave by shouting into the dark — the map you draw becomes real, so one wrong line can wall you in.
+
+- Characters: **126** (code points and UTF-16 code units agree; 128 bytes on
+  disk because of the em dash) — inside the 1–140 gate.
+- Single line: no `\n` or `\r`; valid UTF-8; not whitespace-only.
+- README.md and JUDGING.md both quote this exact line and state 126
+  characters — consistent, no fixes needed.
+
+Fresh-eyes verdict against the published brief: the line names a game and
+its hook (criterion 1), the premise — a hand-drawn map that becomes the real
+cave — is a mechanic with no familiar genre under it (2), it reads cleanly
+on a first pass (3), it conjures a concrete moment of play with personal
+stakes (4), and every word earns its place (5). No material weakness found;
+the line is **kept unchanged**.
